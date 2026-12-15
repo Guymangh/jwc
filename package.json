@@ -5,9 +5,13 @@
   "description": "JWC Chambers law firm website and admin consultation portal",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "db:init": "node lib/init-db.js"
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

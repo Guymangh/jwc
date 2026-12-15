@@ -21,6 +21,10 @@
     {
       "source": "/package.json",
       "destination": "/404"
+    },
+    {
+      "source": "/package-lock.json",
+      "destination": "/404"
     }
   ],
   "headers": [

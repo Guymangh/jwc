@@ -1,22 +1,27 @@
-JWC CHAMBERS WEBSITE & ADMIN PORTAL (VERCEL-READY)
+JWC CHAMBERS WEBSITE & ADMIN PORTAL (VERCEL + SUPABASE POSTGRES READY)
 
 Clean URLs (no .html extensions):
 - Website:      /
 - Admin Portal: /admin
 
+Database (PostgreSQL / Supabase)
+- Tables auto-created in public schema (with Row Level Security enabled):
+  1. consultations  — all client consultation submissions, statuses, and internal attorney notes
+  2. admin_users    — admin portal login email and hashed password
+  3. rate_limits    — distributed login and form rate limiting
+
 Deploying to Vercel
-1. Push this folder to GitHub or import it directly in Vercel.
-2. vercel.json automatically enables clean URLs (no .html), serves the static site,
-   and deploys all /api/* serverless functions.
-3. Recommended Environment Variables in Vercel Project Settings:
+1. Import the GitHub repository (https://github.com/Guymangh/jwc) in Vercel.
+2. In Vercel Project Settings -> Environment Variables, add:
+   - DATABASE_URL     (your Supabase PostgreSQL pooler connection string)
    - ADMIN_EMAIL      (default: admin@jwcchambers.com)
-   - ADMIN_PASSWORD   (default: JwcAdmin2026! — change this in production)
-   - AUTH_SECRET      (any long random string for signing admin sessions)
-4. For permanent consultation storage on Vercel, connect an Upstash Redis / Vercel KV
-   store from the Vercel Storage tab (automatically sets KV_REST_API_URL &
-   KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN).
+   - ADMIN_PASSWORD   (initial password if admin_users is empty; can also be changed in /admin)
+   - AUTH_SECRET      (any long random 32+ character string for signing admin sessions)
+3. Deploy! vercel.json automatically enables clean URLs and deploys all /api/* functions.
 
 Running locally
-1. Open Terminal in this folder and run:
-   node server.js
-2. Open http://localhost:3000 (website) and http://localhost:3000/admin (admin portal).
+1. Ensure .env contains DATABASE_URL (already configured locally).
+2. Run:
+   npm start
+   (or: npm run db:init to verify database tables)
+3. Open http://localhost:3000 (website) and http://localhost:3000/admin (admin portal).

@@ -50,12 +50,14 @@ function serveStatic(res, pathname) {
     return res.end('Bad request');
   }
 
-  // Never expose server code, api/, lib/, or data/
+  // Never expose dotfiles, dependencies, server code, api/, lib/, or data/
   if (
+    rel.startsWith('.') ||
+    rel.startsWith('node_modules/') || rel === 'node_modules' ||
     rel.startsWith('data/') || rel === 'data' ||
     rel.startsWith('lib/') || rel === 'lib' ||
     rel.startsWith('api/') || rel === 'api' ||
-    rel === 'server.js' || rel === 'vercel.json' || rel === 'package.json' ||
+    rel === 'server.js' || rel === 'vercel.json' || rel === 'package.json' || rel === 'package-lock.json' ||
     rel.includes('..')
   ) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

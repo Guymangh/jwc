@@ -1,9 +1,7 @@
 'use strict';
 
 const { getClientIp, checkRateLimit } = require('../lib/auth');
-const { loadConsultations, saveConsultations, cleanStr, makeRefId, readJsonBody, sendJson } = require('../lib/store');
-
-const MAX_STORED = 5000;
+const { createConsultation, cleanStr, makeRefId, readJsonBody, sendJson } = require('../lib/store');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -30,7 +28,7 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 400, { error: 'Please provide your name, a valid email address, and a brief summary of your matter.' });
     }
 
-    const item = {
+    const created = await createConsultation({
       id: makeRefId(),
       createdAt: new Date().toISOString(),
       name,
@@ -43,14 +41,9 @@ module.exports = async function handler(req, res) {
       message,
       status: 'new',
       notes: ''
-    };
+    });
 
-    const list = await loadConsultations();
-    list.unshift(item);
-    if (list.length > MAX_STORED) list.length = MAX_STORED;
-    await saveConsultations(list);
-
-    return sendJson(res, 201, { ok: true, id: item.id, createdAt: item.createdAt });
+    return sendJson(res, 201, { ok: true, id: created.id, createdAt: created.createdAt });
   } catch (err) {
     return sendJson(res, err.status || 500, { error: err.message || 'Server error' });
   }

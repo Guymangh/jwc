@@ -222,7 +222,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
 
   <main class="dash">
     <div id="storage-warn" class="banner-warn" style="background:#fdf3ec;border-color:#e5bfa8;color:#7a3b16;margin-bottom:20px" hidden>
-      <strong>Temporary Vercel storage active:</strong> Connect an Upstash Redis / Vercel KV database in your Vercel project's Storage tab so consultation requests persist permanently across serverless restarts.
+      <strong>Temporary Vercel storage active:</strong> Add your PostgreSQL <code>DATABASE_URL</code> (Supabase) in Vercel Project Settings &rarr; Environment Variables so consultation requests and admin settings persist permanently.
     </div>
     <section class="stats" aria-label="Consultation summary">
       <div class="stat">
