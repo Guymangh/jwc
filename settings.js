@@ -43,7 +43,7 @@ window.SITE = {
   // Photos are stored in the images folder as lawyer-1.jpg through lawyer-5.jpg.
   lawyers: [
     {
-      name: "Jonathan W. Caldwell",
+      name: "John Wilson",
       role: "Managing Partner",
       licensed: "Arizona, California & Cross-Border US–EU Counsel",
       credentials: "J.D., Columbia Law School · 22 years in practice",
