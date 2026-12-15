@@ -3,5 +3,4 @@ node_modules/
 data/
 .env
 .env.*
-server.js
 READ ME FIRST.txt

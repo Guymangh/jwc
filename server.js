@@ -16,6 +16,14 @@ const exportHandler = require('./api/admin/export');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = __dirname;
+const STATIC_ROOTS = [
+  path.join(__dirname, 'index.html'),
+  path.join(__dirname, 'admin.html'),
+  path.join(__dirname, 'settings.js'),
+  path.join(__dirname, 'images'),
+  path.join(__dirname, 'assets'),
+  path.join(__dirname, 'logo')
+];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -112,7 +120,11 @@ const server = http.createServer(async (req, res) => {
   res.end('Method not allowed');
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`JWC Chambers running at http://${HOST}:${PORT}`);
-  console.log(`Admin portal: http://${HOST}:${PORT}/admin`);
-});
+if (!process.env.VERCEL && require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`JWC Chambers running at http://${HOST}:${PORT}`);
+    console.log(`Admin portal: http://${HOST}:${PORT}/admin`);
+  });
+}
+
+module.exports = server;
