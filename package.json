@@ -1,0 +1,13 @@
+{
+  "name": "jwc-chambers-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JWC Chambers law firm website and admin consultation portal",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

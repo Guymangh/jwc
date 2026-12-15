@@ -1,0 +1,22 @@
+JWC CHAMBERS WEBSITE & ADMIN PORTAL (VERCEL-READY)
+
+Clean URLs (no .html extensions):
+- Website:      /
+- Admin Portal: /admin
+
+Deploying to Vercel
+1. Push this folder to GitHub or import it directly in Vercel.
+2. vercel.json automatically enables clean URLs (no .html), serves the static site,
+   and deploys all /api/* serverless functions.
+3. Recommended Environment Variables in Vercel Project Settings:
+   - ADMIN_EMAIL      (default: admin@jwcchambers.com)
+   - ADMIN_PASSWORD   (default: JwcAdmin2026! — change this in production)
+   - AUTH_SECRET      (any long random string for signing admin sessions)
+4. For permanent consultation storage on Vercel, connect an Upstash Redis / Vercel KV
+   store from the Vercel Storage tab (automatically sets KV_REST_API_URL &
+   KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN).
+
+Running locally
+1. Open Terminal in this folder and run:
+   node server.js
+2. Open http://localhost:3000 (website) and http://localhost:3000/admin (admin portal).

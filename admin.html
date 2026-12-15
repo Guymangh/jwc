@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin Portal | JWC Chambers</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="256x256" href="logo/favicon.png">
+<link rel="shortcut icon" href="logo/favicon.ico">
+<style>
+@font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(assets/marcellus-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(assets/instrument-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:500;font-display:swap;src:url(assets/instrument-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(assets/instrument-sans-latin-600-normal.woff2) format('woff2')}
+
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+:root{
+  --deep:#1c1918;
+  --charcoal:#2b2726;
+  --copper:#f0b592;
+  --copper-dim:#d49773;
+  --bg:#f6f3f1;
+  --surface:#ffffff;
+  --ink:#1f1b1a;
+  --dim:#655b58;
+  --line:#e3dcd8;
+  --soft:#efeae7;
+  --new-bg:#fdf0e8;
+  --new-ink:#9a4a1c;
+  --rev-bg:#eef2f7;
+  --rev-ink:#24486e;
+  --sch-bg:#eaf5ee;
+  --sch-ink:#1c613b;
+  --cls-bg:#efecea;
+  --cls-ink:#5c5350;
+  --danger:#9e2a2b;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--charcoal);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:3px;border:1px solid transparent;background:var(--charcoal);color:#fff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.btn:hover{background:#3c3735}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.copper{background:var(--copper);color:var(--deep)}
+.btn.copper:hover{background:#f5c3a4}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.ghost-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#f7f2ef}
+.btn.ghost-dark:hover{background:rgba(255,255,255,.13)}
+.btn.danger{background:transparent;border-color:#e4c5c5;color:var(--danger)}
+.btn.danger:hover{background:#fceeee;border-color:var(--danger)}
+
+/* Login screen */
+.auth-wrap{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 0%,#393230 0%,var(--deep) 62%)}
+.auth-card{width:min(420px,100%);background:#231f1e;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:38px 34px;color:#f7f2ef;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.auth-brand img{width:42px;height:42px;object-fit:contain}
+.auth-brand div strong{display:block;font:400 20px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.auth-brand div span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.auth-card h1{font-size:28px;color:#fff;margin-bottom:8px}
+.auth-card .sub{font-size:14.5px;color:#cfc5c1;margin:0 0 24px}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-size:13.5px;font-weight:500;color:#e7dfdc;margin-bottom:6px}
+.field input{width:100%;min-height:44px;padding:10px 13px;border-radius:3px;border:1px solid rgba(255,255,255,.16);background:#171413;color:#fff;font-size:15px}
+.field input:focus{outline:none;border-color:var(--copper)}
+.auth-err{min-height:20px;font-size:13.5px;color:#ffb4a2;margin:4px 0 14px}
+.auth-foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#bdb2ae}
+.auth-foot a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.auth-foot a:hover{color:var(--copper);border-bottom-color:var(--copper)}
+.banner-warn{margin-bottom:18px;padding:12px 14px;border-radius:3px;background:rgba(240,181,146,.12);border:1px solid rgba(240,181,146,.35);color:#f6d5c1;font-size:13.5px;line-height:1.5}
+.banner-warn code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:2px;font-size:12.5px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--deep);color:#f7f2ef;border-bottom:1px solid rgba(255,255,255,.09)}
+.topbar-in{max-width:1380px;margin-inline:auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.top-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.top-brand img{width:34px;height:34px;object-fit:contain}
+.top-brand strong{font:400 18px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.top-brand span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);padding:3px 8px;border:1px solid rgba(240,181,146,.35);border-radius:2px}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.admin-user{font-size:13.5px;color:#cfc5c1;margin-right:6px}
+
+/* Dashboard container */
+.dash{max-width:1380px;margin-inline:auto;padding:26px 24px 48px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px}
+.stat .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.stat .v{font:400 32px/1.15 Marcellus,Georgia,serif;color:var(--ink);margin-top:6px}
+.stat .s{font-size:13px;color:var(--dim);margin-top:4px}
+
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.toolbar input[type=search]{flex:1 1 240px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}
+
+/* Split layout */
+.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#faf8f7}
+.panel-head h2{font-size:19px}
+.count-pill{font-size:12.5px;color:var(--dim)}
+
+.req-list{max-height:calc(100vh - 300px);min-height:360px;overflow-y:auto}
+.req-item{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:16px 18px;cursor:pointer;display:block;transition:background .15s}
+.req-item:hover{background:#faf7f5}
+.req-item.active{background:#f5ede7;box-shadow:inset 3px 0 0 var(--charcoal)}
+.req-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.req-name{font-weight:600;font-size:15.5px;color:var(--ink)}
+.req-ref{font-size:12px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.req-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--dim);margin-bottom:8px}
+.req-preview{font-size:14px;color:#473f3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.badge.new{background:var(--new-bg);color:var(--new-ink)}
+.badge.in_review{background:var(--rev-bg);color:var(--rev-ink)}
+.badge.scheduled{background:var(--sch-bg);color:var(--sch-ink)}
+.badge.closed{background:var(--cls-bg);color:var(--cls-ink)}
+
+/* Detail view */
+.detail-body{padding:22px 24px}
+.detail-empty{padding:64px 24px;text-align:center;color:var(--dim)}
+.detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.detail-head h3{font-size:26px;color:var(--ink)}
+.detail-sub{font-size:13.5px;color:var(--dim);margin-top:4px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.meta-box .mk{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meta-box .mv{font-size:14.5px;color:var(--ink);margin-top:3px;word-break:break-word}
+.meta-box a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.meta-box a:hover{border-bottom-color:var(--ink)}
+
+.msg-box{padding:18px 0;border-bottom:1px solid var(--line)}
+.msg-box .mk{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.msg-text{white-space:pre-wrap;background:#faf8f7;border:1px solid var(--line);border-radius:3px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--ink)}
+
+.manage-box{padding-top:18px;display:grid;gap:14px}
+.manage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.manage-box label{display:block;font-size:13px;font-weight:600;color:var(--dim)}
+.manage-box select,.manage-box textarea{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:#fff;font-size:14.5px;font-weight:400;color:var(--ink)}
+.manage-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}
+.save-st{font-size:13.5px;color:var(--sch-ink);min-height:20px}
+
+/* Modal */
+dialog{border:0;border-radius:4px;padding:0;width:min(420px,92vw);box-shadow:0 28px 64px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
+.modal-in{padding:26px 26px 22px}
+.modal-in h3{font-size:24px;margin-bottom:8px}
+.modal-in p{font-size:14px;color:var(--dim);margin:0 0 18px}
+.modal-in label{display:block;font-size:13.5px;font-weight:500;margin-bottom:14px}
+.modal-in input{display:block;width:100%;margin-top:5px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:3px}
+.modal-err{min-height:20px;font-size:13.5px;color:var(--danger);margin-bottom:10px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px}
+
+@media(max-width:1020px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .req-list{max-height:420px;min-height:200px}
+}
+@media(max-width:560px){
+  .stats,.meta-grid,.manage-row{grid-template-columns:minmax(0,1fr)}
+  .dash,.topbar-in{padding-inline:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<main id="auth-view" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="logo/icon.svg" alt="JWC Chambers" width="42" height="42">
+      <div>
+        <strong>JWC Chambers</strong>
+        <span>Admin Portal</span>
+      </div>
+    </div>
+    <h1>Sign in</h1>
+    <p class="sub">Access client consultation requests for our Phoenix and Berlin branches.</p>
+    <div id="offline-banner" class="banner-warn" hidden>
+      <strong>Server not detected.</strong> Start the backend with <code>node server.js</code> and open <code>http://localhost:3000/admin</code> to manage live consultation requests.
+    </div>
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>Admin email</span>
+        <input id="le" type="email" autocomplete="username" placeholder="admin@jwcchambers.com" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </label>
+      <div id="login-err" class="auth-err" role="alert"></div>
+      <button id="login-btn" class="btn copper" style="width:100%">Sign in to Admin Portal</button>
+    </form>
+    <div class="auth-foot">
+      <a href="/">← Back to website</a>
+      <span>JWC Chambers</span>
+    </div>
+  </div>
+</main>
+
+<!-- DASHBOARD VIEW -->
+<div id="app-view" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="top-brand" href="#top">
+        <img src="logo/icon.svg" alt="" width="34" height="34" aria-hidden="true">
+        <strong>JWC Chambers</strong>
+        <span>Admin</span>
+      </a>
+      <div class="top-actions">
+        <span class="admin-user" id="admin-email"></span>
+        <a class="btn ghost-dark" href="/api/admin/consultations.csv" id="export-btn">Export CSV</a>
+        <button class="btn ghost-dark" type="button" id="pw-open">Change Password</button>
+        <a class="btn ghost-dark" href="/" target="_blank" rel="noopener">View Site</a>
+        <button class="btn copper" type="button" id="logout-btn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash">
+    <div id="storage-warn" class="banner-warn" style="background:#fdf3ec;border-color:#e5bfa8;color:#7a3b16;margin-bottom:20px" hidden>
+      <strong>Temporary Vercel storage active:</strong> Connect an Upstash Redis / Vercel KV database in your Vercel project's Storage tab so consultation requests persist permanently across serverless restarts.
+    </div>
+    <section class="stats" aria-label="Consultation summary">
+      <div class="stat">
+        <div class="k">Total Requests</div>
+        <div class="v" id="st-total">0</div>
+        <div class="s">All submitted inquiries</div>
+      </div>
+      <div class="stat">
+        <div class="k">New / Unreviewed</div>
+        <div class="v" id="st-new">0</div>
+        <div class="s">Awaiting initial review</div>
+      </div>
+      <div class="stat">
+        <div class="k">In Review &amp; Scheduled</div>
+        <div class="v" id="st-active">0</div>
+        <div class="s">Active consultations</div>
+      </div>
+      <div class="stat">
+        <div class="k">Branch Breakdown</div>
+        <div class="v" id="st-branches">0 / 0</div>
+        <div class="s" id="st-branches-sub">Phoenix (US) · Berlin (DE)</div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter consultation requests">
+      <input id="q" type="search" placeholder="Search by name, email, reference ID, or matter summary...">
+      <select id="f-status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="new">New</option>
+        <option value="in_review">In Review</option>
+        <option value="scheduled">Scheduled</option>
+        <option value="closed">Closed</option>
+      </select>
+      <select id="f-office" aria-label="Filter by office">
+        <option value="">All offices</option>
+        <option value="Phoenix">Phoenix, Arizona (USA)</option>
+        <option value="Berlin">Berlin (Germany)</option>
+        <option value="Cross-border">Either / Cross-border</option>
+      </select>
+      <select id="f-area" aria-label="Filter by practice area">
+        <option value="">All practice areas</option>
+        <option value="Business">Business</option>
+        <option value="Disputes">Disputes</option>
+        <option value="Family">Family</option>
+        <option value="Immigration">Immigration</option>
+        <option value="Property">Property</option>
+        <option value="Estates">Estates</option>
+      </select>
+      <button class="btn ghost" type="button" id="refresh-btn">Refresh</button>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Consultation Requests</h2>
+          <span class="count-pill" id="list-count">0 shown</span>
+        </div>
+        <div class="req-list" id="req-list"></div>
+      </div>
+
+      <div class="panel" id="detail-panel">
+        <div class="panel-head">
+          <h2>Request Details</h2>
+          <span class="count-pill" id="detail-ref">—</span>
+        </div>
+        <div id="detail-body">
+          <div class="detail-empty">Select a consultation request on the left to review full details, update its status, or add attorney notes.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<dialog id="pw-dialog">
+  <form class="modal-in" id="pw-form">
+    <h3>Change admin password</h3>
+    <p>Update the password used to sign in to the JWC Chambers Admin Portal.</p>
+    <label>Current password<input id="pw-cur" type="password" autocomplete="current-password" required></label>
+    <label>New password (min. 8 characters)<input id="pw-new" type="password" autocomplete="new-password" minlength="8" required></label>
+    <div id="pw-err" class="modal-err" role="alert"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" type="button" id="pw-cancel">Cancel</button>
+      <button class="btn" type="submit">Update password</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+  const $=i=>document.getElementById(i);
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+  const STATUS_LABELS={new:'New',in_review:'In Review',scheduled:'Scheduled',closed:'Closed'};
+  let items=[];
+  let selectedId=null;
+
+  if(location.protocol==='file:'){$('offline-banner').hidden=false}
+
+  const fmtDate=iso=>{
+    try{
+      return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(iso));
+    }catch{return iso||''}
+  };
+
+  async function api(url, opts={}){
+    const res=await fetch(url,{
+      credentials:'same-origin',
+      headers:{'Content-Type':'application/json',...(opts.headers||{})},
+      ...opts
+    });
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok){
+      const err=new Error(data.error||`Request failed (${res.status})`);
+      err.status=res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function showAuth(){
+    $('app-view').hidden=true;
+    $('auth-view').hidden=false;
+    $('le').focus();
+  }
+
+  function showApp(email, storage){
+    $('auth-view').hidden=true;
+    $('app-view').hidden=false;
+    $('admin-email').textContent=email||'';
+    $('storage-warn').hidden=storage!=='ephemeral';
+  }
+
+  function renderStats(){
+    const total=items.length;
+    const nNew=items.filter(c=>c.status==='new').length;
+    const nAct=items.filter(c=>c.status==='in_review'||c.status==='scheduled').length;
+    const nUS=items.filter(c=>(c.office||'').toLowerCase().includes('phoenix')).length;
+    const nDE=items.filter(c=>(c.office||'').toLowerCase().includes('berlin')).length;
+    $('st-total').textContent=total;
+    $('st-new').textContent=nNew;
+    $('st-active').textContent=nAct;
+    $('st-branches').textContent=`${nUS} / ${nDE}`;
+  }
+
+  function filteredItems(){
+    const q=$('q').value.trim().toLowerCase();
+    const st=$('f-status').value;
+    const off=$('f-office').value.toLowerCase();
+    const area=$('f-area').value;
+    return items.filter(c=>{
+      if(st&&c.status!==st)return false;
+      if(off&&!(c.office||'').toLowerCase().includes(off))return false;
+      if(area&&c.area!==area)return false;
+      if(q){
+        const hay=[c.id,c.name,c.email,c.phone,c.office,c.location,c.area,c.attorney,c.message,c.notes].join(' ').toLowerCase();
+        if(!hay.includes(q))return false;
+      }
+      return true;
+    });
+  }
+
+  function renderList(){
+    const list=filteredItems();
+    $('list-count').textContent=`${list.length} of ${items.length} shown`;
+    if(!list.length){
+      $('req-list').innerHTML=`<div class="detail-empty">${items.length?'No requests match your current filters.':'No consultation requests have been submitted yet.'}</div>`;
+      return;
+    }
+    $('req-list').innerHTML=list.map(c=>`
+      <button type="button" class="req-item${c.id===selectedId?' active':''}" data-id="${esc(c.id)}">
+        <div class="req-top">
+          <span class="req-name">${esc(c.name)}</span>
+          <span class="badge ${esc(c.status)}">${esc(STATUS_LABELS[c.status]||c.status)}</span>
+        </div>
+        <div class="req-meta">
+          <span class="req-ref">${esc(c.id)}</span>
+          <span>${esc(c.area)}</span>
+          <span>${esc(c.office)}</span>
+          <span>${esc(fmtDate(c.createdAt))}</span>
+        </div>
+        <div class="req-preview">${esc(c.message)}</div>
+      </button>`).join('');
+  }
+
+  function renderDetail(){
+    const c=items.find(x=>x.id===selectedId);
+    if(!c){
+      $('detail-ref').textContent='—';
+      $('detail-body').innerHTML='<div class="detail-empty">Select a consultation request on the left to review full details, update its status, or add attorney notes.</div>';
+      return;
+    }
+    $('detail-ref').textContent=c.id;
+    const mailSubject=encodeURIComponent(`Re: Consultation Request (${c.id}) — JWC Chambers`);
+    const mailBody=encodeURIComponent(`Dear ${c.name},\n\nThank you for contacting JWC Chambers regarding your ${c.area} inquiry (${c.id}).\n\n`);
+    $('detail-body').innerHTML=`
+      <div class="detail-body">
+        <div class="detail-head">
+          <div>
+            <h3>${esc(c.name)}</h3>
+            <div class="detail-sub">Submitted ${esc(fmtDate(c.createdAt))}</div>
+          </div>
+          <span class="badge ${esc(c.status)}">${esc(STATUS_LABELS[c.status]||c.status)}</span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="mk">Email</div>
+            <div class="mv"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>
+          </div>
+          <div class="meta-box">
+            <div class="mk">Phone</div>
+            <div class="mv">${c.phone?`<a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>`:'Not provided'}</div>
+          </div>
+          <div class="meta-box">
+            <div class="mk">Preferred Office</div>
+            <div class="mv">${esc(c.office||'Not specified')}</div>
+          </div>
+          <div class="meta-box">
+            <div class="mk">Practice Area</div>
+            <div class="mv">${esc(c.area||'Not specified')}</div>
+          </div>
+          <div class="meta-box">
+            <div class="mk">Client Location</div>
+            <div class="mv">${esc(c.location||'Not provided')}</div>
+          </div>
+          <div class="meta-box">
+            <div class="mk">Preferred Attorney</div>
+            <div class="mv">${esc(c.attorney||'No preference')}</div>
+          </div>
+        </div>
+
+        <div class="msg-box">
+          <div class="mk">Matter Summary</div>
+          <div class="msg-text">${esc(c.message)}</div>
+        </div>
+
+        <div class="manage-box">
+          <div class="manage-row">
+            <label>Status
+              <select id="d-status">
+                ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${c.status===k?'selected':''}>${v}</option>`).join('')}
+              </select>
+            </label>
+            <a class="btn copper" href="mailto:${esc(c.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
+          </div>
+          <label>Internal Attorney Notes
+            <textarea id="d-notes" rows="4" placeholder="Add conflict check results, call notes, or next steps...">${esc(c.notes||'')}</textarea>
+          </label>
+          <div class="manage-actions">
+            <div style="display:flex;align-items:center;gap:12px">
+              <button class="btn" type="button" id="d-save">Save Changes</button>
+              <span class="save-st" id="d-st" role="status"></span>
+            </div>
+            <button class="btn danger" type="button" id="d-del">Delete Request</button>
+          </div>
+        </div>
+      </div>`;
+
+    $('d-save').onclick=async()=>{
+      const btn=$('d-save'), st=$('d-st');
+      btn.disabled=true; st.textContent='Saving...';
+      try{
+        const res=await api(`/api/admin/consultations/${encodeURIComponent(c.id)}`,{
+          method:'PATCH',
+          body:JSON.stringify({status:$('d-status').value,notes:$('d-notes').value})
+        });
+        const idx=items.findIndex(x=>x.id===c.id);
+        if(idx>-1)items[idx]=res.consultation;
+        renderStats(); renderList(); renderDetail();
+        $('d-st').textContent='Saved';
+      }catch(err){
+        st.textContent=err.message;
+      }finally{
+        if($('d-save'))$('d-save').disabled=false;
+      }
+    };
+
+    $('d-del').onclick=async()=>{
+      if(!confirm(`Permanently delete consultation request ${c.id} from ${c.name}?`))return;
+      try{
+        await api(`/api/admin/consultations/${encodeURIComponent(c.id)}`,{method:'DELETE'});
+        items=items.filter(x=>x.id!==c.id);
+        selectedId=items[0]?.id||null;
+        renderStats(); renderList(); renderDetail();
+      }catch(err){
+        alert(err.message);
+      }
+    };
+  }
+
+  async function loadConsultations(){
+    try{
+      const data=await api('/api/admin/consultations');
+      items=data.consultations||[];
+      if(selectedId&&!items.some(x=>x.id===selectedId))selectedId=null;
+      if(!selectedId&&items.length)selectedId=items[0].id;
+      renderStats(); renderList(); renderDetail();
+    }catch(err){
+      if(err.status===401)showAuth();
+    }
+  }
+
+  $('req-list').onclick=e=>{
+    const btn=e.target.closest('.req-item');
+    if(!btn)return;
+    selectedId=btn.dataset.id;
+    renderList(); renderDetail();
+  };
+
+  for(const id of ['q','f-status','f-office','f-area']){
+    $(id).addEventListener('input',renderList);
+    $(id).addEventListener('change',renderList);
+  }
+  $('refresh-btn').onclick=loadConsultations;
+
+  $('login-form').onsubmit=async e=>{
+    e.preventDefault();
+    $('login-err').textContent='';
+    const btn=$('login-btn');
+    btn.disabled=true;
+    try{
+      const data=await api('/api/admin/login',{
+        method:'POST',
+        body:JSON.stringify({email:$('le').value.trim(),password:$('lp').value})
+      });
+      $('lp').value='';
+      const me=await api('/api/admin/me').catch(()=>({}));
+      showApp(data.email, me.storage);
+      await loadConsultations();
+    }catch(err){
+      $('login-err').textContent=err.message||'Could not connect to the server. Make sure node server.js is running.';
+    }finally{
+      btn.disabled=false;
+    }
+  };
+
+  $('logout-btn').onclick=async()=>{
+    try{await api('/api/admin/logout',{method:'POST'})}catch{}
+    items=[]; selectedId=null;
+    showAuth();
+  };
+
+  // Change password modal
+  const dlg=$('pw-dialog');
+  $('pw-open').onclick=()=>{$('pw-err').textContent='';$('pw-form').reset();dlg.showModal()};
+  $('pw-cancel').onclick=()=>dlg.close();
+  $('pw-form').onsubmit=async e=>{
+    e.preventDefault();
+    $('pw-err').textContent='';
+    try{
+      await api('/api/admin/password',{
+        method:'POST',
+        body:JSON.stringify({currentPassword:$('pw-cur').value,newPassword:$('pw-new').value})
+      });
+      dlg.close();
+      alert('Admin password updated successfully.');
+    }catch(err){
+      $('pw-err').textContent=err.message;
+    }
+  };
+
+  // Boot: check if already signed in
+  (async()=>{
+    try{
+      const me=await api('/api/admin/me');
+      if(me.authenticated){
+        showApp(me.email, me.storage);
+        await loadConsultations();
+        return;
+      }
+    }catch{}
+    showAuth();
+  })();
+}
+</script>
+</body>
+</html>
