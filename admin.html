@@ -38,85 +38,207 @@
   --cls-bg:#efecea;
   --cls-ink:#5c5350;
   --danger:#9e2a2b;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-sheet:cubic-bezier(0.32,0.72,0,1);
 }
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.15}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--charcoal);outline-offset:2px}
+.topbar :focus-visible,.auth-wrap :focus-visible{outline-color:var(--copper)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:3px;border:1px solid transparent;background:var(--charcoal);color:#fff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
-.btn:hover{background:#3c3735}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:8px 15px;border-radius:4px;border:1px solid transparent;
+  background:var(--charcoal);color:#fff;font-size:14px;font-weight:600;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background 160ms ease,border-color 160ms ease,opacity 160ms ease,transform 140ms var(--ease-out);
+}
+.btn:active:not(:disabled){transform:scale(0.98)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.copper{background:var(--copper);color:var(--deep)}
-.btn.copper:hover{background:#f5c3a4}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{background:var(--soft)}
-.btn.ghost-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#f7f2ef}
-.btn.ghost-dark:hover{background:rgba(255,255,255,.13)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#f7f2ef}
 .btn.danger{background:transparent;border-color:#e4c5c5;color:var(--danger)}
-.btn.danger:hover{background:#fceeee;border-color:var(--danger)}
+.btn svg{flex:none}
+
+@media(hover:hover) and (pointer:fine){
+  .btn:hover:not(:disabled){background:#3c3735}
+  .btn.copper:hover:not(:disabled){background:#f5c3a4}
+  .btn.ghost:hover:not(:disabled){background:var(--soft)}
+  .btn.ghost-dark:hover:not(:disabled){background:rgba(255,255,255,.13)}
+  .btn.danger:hover:not(:disabled){background:#fceeee;border-color:var(--danger)}
+  .req-item:hover{background:#faf7f5}
+  .menu-item:hover{background:rgba(255,255,255,.08);color:#fff}
+  .menu-item.danger:hover{background:rgba(255,155,140,.13);color:#ffb4a2}
+}
 
 /* Login screen */
-.auth-wrap{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 0%,#393230 0%,var(--deep) 62%)}
-.auth-card{width:min(420px,100%);background:#231f1e;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:38px 34px;color:#f7f2ef;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.auth-wrap{
+  min-height:100svh;display:grid;place-items:center;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 20% 0%,#393230 0%,var(--deep) 62%);
+}
+.auth-card{width:min(420px,100%);background:#231f1e;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:36px 32px;color:#f7f2ef;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.auth-brand img{width:42px;height:42px;object-fit:contain}
-.auth-brand div strong{display:block;font:400 20px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
-.auth-brand div span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
-.auth-card h1{font-size:28px;color:#fff;margin-bottom:8px}
-.auth-card .sub{font-size:14.5px;color:#cfc5c1;margin:0 0 24px}
-.field{display:block;margin-bottom:16px}
+.auth-brand img{width:40px;height:40px;object-fit:contain;flex:none}
+.auth-brand div strong{display:block;font:400 19px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.auth-brand div span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.auth-card h1{font-size:27px;color:#fff;margin-bottom:8px}
+.auth-card .sub{font-size:14.5px;color:#cfc5c1;margin:0 0 22px}
+.field{display:block;margin-bottom:15px}
 .field span{display:block;font-size:13.5px;font-weight:500;color:#e7dfdc;margin-bottom:6px}
-.field input{width:100%;min-height:44px;padding:10px 13px;border-radius:3px;border:1px solid rgba(255,255,255,.16);background:#171413;color:#fff;font-size:15px}
+.field input{width:100%;min-height:44px;padding:10px 13px;border-radius:4px;border:1px solid rgba(255,255,255,.16);background:#171413;color:#fff;font-size:16px}
 .field input:focus{outline:none;border-color:var(--copper)}
 .auth-err{min-height:20px;font-size:13.5px;color:#ffb4a2;margin:4px 0 14px}
-.auth-foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#bdb2ae}
+.auth-foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:#bdb2ae}
 .auth-foot a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
-.auth-foot a:hover{color:var(--copper);border-bottom-color:var(--copper)}
-.banner-warn{margin-bottom:18px;padding:12px 14px;border-radius:3px;background:rgba(240,181,146,.12);border:1px solid rgba(240,181,146,.35);color:#f6d5c1;font-size:13.5px;line-height:1.5}
-.banner-warn code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:2px;font-size:12.5px}
+.banner-warn{margin-bottom:18px;padding:12px 14px;border-radius:4px;background:rgba(240,181,146,.12);border:1px solid rgba(240,181,146,.35);color:#f6d5c1;font-size:13.5px;line-height:1.5}
+.banner-warn code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:3px;font-size:12.5px}
 
-/* Top bar */
-.topbar{position:sticky;top:0;z-index:20;background:var(--deep);color:#f7f2ef;border-bottom:1px solid rgba(255,255,255,.09)}
-.topbar-in{max-width:1380px;margin-inline:auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.top-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.top-brand img{width:34px;height:34px;object-fit:contain}
-.top-brand strong{font:400 18px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
-.top-brand span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);padding:3px 8px;border:1px solid rgba(240,181,146,.35);border-radius:2px}
-.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.admin-user{font-size:13.5px;color:#cfc5c1;margin-right:6px}
+/* Top bar & Account Dropdown */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--deep);color:#f7f2ef;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.topbar-in{
+  max-width:1380px;margin-inline:auto;
+  height:60px;padding-inline:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.top-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.top-brand img{width:32px;height:32px;object-fit:contain;flex:none}
+.top-brand strong{font:400 17px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-brand span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);padding:2px 7px;border:1px solid rgba(240,181,146,.35);border-radius:3px;flex:none}
+
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:4px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  color:#efe8e4;cursor:pointer;
+  transition:background 160ms ease,transform 140ms var(--ease-out);
+}
+.icon-btn:active{transform:scale(0.96)}
+@media(hover:hover) and (pointer:fine){
+  .icon-btn:hover{background:rgba(255,255,255,.12)}
+}
+
+.menu-wrap{position:relative}
+.menu-trigger{
+  display:inline-flex;align-items:center;gap:9px;
+  height:38px;padding:4px 11px 4px 6px;border-radius:4px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#f7f2ef;font-size:13.5px;font-weight:500;cursor:pointer;
+  transition:background 160ms ease,border-color 160ms ease,transform 140ms var(--ease-out);
+}
+.menu-trigger:active{transform:scale(0.98)}
+.menu-trigger[aria-expanded="true"]{background:rgba(255,255,255,.13);border-color:rgba(240,181,146,.45)}
+.avatar-pill{
+  width:26px;height:26px;border-radius:3px;
+  background:rgba(240,181,146,.18);border:1px solid rgba(240,181,146,.38);
+  color:var(--copper);font:600 12px/1 "Instrument Sans",sans-serif;
+  display:grid;place-items:center;text-transform:uppercase;flex:none;
+}
+.trigger-label{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{transition:transform 180ms var(--ease-out);opacity:.8;flex:none}
+.menu-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+.dropdown-menu{
+  position:absolute;top:calc(100% + 8px);right:0;z-index:60;
+  width:min(272px,calc(100vw - 24px));
+  background:#231f1e;color:#f7f2ef;
+  border:1px solid rgba(255,255,255,.14);border-radius:6px;
+  box-shadow:0 20px 48px rgba(0,0,0,.42);
+  padding:6px;
+  transform-origin:top right;
+  opacity:0;transform:scale(0.96) translateY(-4px);
+  pointer-events:none;visibility:hidden;
+  transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out),visibility 0s linear 160ms;
+}
+.dropdown-menu.open{
+  opacity:1;transform:scale(1) translateY(0);
+  pointer-events:auto;visibility:visible;
+  transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out),visibility 0s;
+}
+.menu-head{padding:10px 11px 9px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:5px}
+.menu-head-k{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a89c97}
+.menu-head-v{font-size:13.5px;font-weight:600;color:#fff;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:7px;
+  font-size:11.5px;color:#cfc5c1;background:rgba(255,255,255,.05);
+  padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.08);
+}
+.db-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex:none}
+.db-dot.warn{background:#fbbf24}
+.menu-sep{height:1px;background:rgba(255,255,255,.09);margin:5px 4px}
+.menu-item{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:9px 11px;border:0;border-radius:4px;
+  background:transparent;color:#ebe4e0;font-size:13.5px;font-weight:500;
+  text-align:left;text-decoration:none;cursor:pointer;
+  transition:background 130ms ease,color 130ms ease;
+}
+.menu-item svg{opacity:.82;flex:none}
+.menu-item.danger{color:#f5b2a4}
 
 /* Dashboard container */
-.dash{max-width:1380px;margin-inline:auto;padding:26px 24px 48px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px}
-.stat .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.stat .v{font:400 32px/1.15 Marcellus,Georgia,serif;color:var(--ink);margin-top:6px}
-.stat .s{font-size:13px;color:var(--dim);margin-top:4px}
+.dash{max-width:1380px;margin-inline:auto;padding:22px 24px max(48px,env(safe-area-inset-bottom))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:16px 18px}
+.stat .k{font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
+.stat .v{font:400 30px/1.15 Marcellus,Georgia,serif;color:var(--ink);margin-top:6px}
+.stat .s{font-size:12.5px;color:var(--dim);margin-top:4px}
 
-.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
-.toolbar input[type=search]{flex:1 1 240px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}
-.toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}
+/* Filter toolbar */
+.toolbar{
+  background:var(--surface);border:1px solid var(--line);border-radius:5px;
+  padding:12px 14px;margin-bottom:18px;
+}
+.toolbar-top{display:flex;gap:10px;align-items:center}
+.search-wrap{position:relative;flex:1 1 auto;min-width:0}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.search-wrap input[type=search]{
+  width:100%;min-height:40px;padding:8px 12px 8px 36px;
+  border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14.5px;
+}
+.search-wrap input[type=search]:focus,.filter-grid select:focus{outline:none;border-color:var(--charcoal)}
+.filter-toggle{display:none}
+.filter-badge{
+  display:inline-grid;place-items:center;min-width:18px;height:18px;padding-inline:5px;
+  border-radius:99px;background:var(--charcoal);color:#fff;font-size:11px;font-weight:600;
+}
+.filter-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:0}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar-row .toolbar-top{flex:1 1 260px}
+.filter-grid select{
+  min-height:40px;padding:8px 30px 8px 11px;
+  border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14px;cursor:pointer;
+}
+.clear-btn{font-size:13px;padding-inline:11px}
 
 /* Split layout */
-.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.panel-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#faf8f7}
-.panel-head h2{font-size:19px}
-.count-pill{font-size:12.5px;color:var(--dim)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.panel-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#faf8f7}
+.panel-head h2{font-size:18.5px}
+.count-pill{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.mobile-back-bar{display:none}
 
-.req-list{max-height:calc(100vh - 300px);min-height:360px;overflow-y:auto}
-.req-item{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:16px 18px;cursor:pointer;display:block;transition:background .15s}
-.req-item:hover{background:#faf7f5}
+.req-list{max-height:calc(100vh - 290px);min-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.req-item{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:15px 18px;cursor:pointer;display:block;transition:background 140ms ease}
 .req-item.active{background:#f5ede7;box-shadow:inset 3px 0 0 var(--charcoal)}
 .req-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
-.req-name{font-weight:600;font-size:15.5px;color:var(--ink)}
+.req-name{font-weight:600;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .req-ref{font-size:12px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.req-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--dim);margin-bottom:8px}
-.req-preview{font-size:14px;color:#473f3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.req-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--dim);margin-bottom:7px}
+.req-preview{font-size:13.8px;color:#473f3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;flex:none}
 .badge.new{background:var(--new-bg);color:var(--new-ink)}
 .badge.in_review{background:var(--rev-bg);color:var(--rev-ink)}
 .badge.scheduled{background:var(--sch-bg);color:var(--sch-ink)}
@@ -124,46 +246,118 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Detail view */
 .detail-body{padding:22px 24px}
-.detail-empty{padding:64px 24px;text-align:center;color:var(--dim)}
-.detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.detail-head h3{font-size:26px;color:var(--ink)}
-.detail-sub{font-size:13.5px;color:var(--dim);margin-top:4px}
-.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.meta-box .mk{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.detail-empty{padding:60px 24px;text-align:center;color:var(--dim);font-size:14.5px}
+.detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.detail-head h3{font-size:24px;color:var(--ink);word-break:break-word}
+.detail-sub{font-size:13px;color:var(--dim);margin-top:4px}
+.quick-contact{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.quick-contact .btn{flex:1 1 140px;min-height:38px;font-size:13.5px}
+
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.meta-box .mk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .meta-box .mv{font-size:14.5px;color:var(--ink);margin-top:3px;word-break:break-word}
 .meta-box a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-.meta-box a:hover{border-bottom-color:var(--ink)}
 
-.msg-box{padding:18px 0;border-bottom:1px solid var(--line)}
-.msg-box .mk{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-.msg-text{white-space:pre-wrap;background:#faf8f7;border:1px solid var(--line);border-radius:3px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--ink)}
+.msg-box{padding:16px 0;border-bottom:1px solid var(--line)}
+.msg-box .mk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.msg-text{white-space:pre-wrap;word-break:break-word;background:#faf8f7;border:1px solid var(--line);border-radius:4px;padding:14px 15px;font-size:14.5px;line-height:1.6;color:var(--ink)}
 
-.manage-box{padding-top:18px;display:grid;gap:14px}
+.manage-box{padding-top:16px;display:grid;gap:14px}
 .manage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
 .manage-box label{display:block;font-size:13px;font-weight:600;color:var(--dim)}
-.manage-box select,.manage-box textarea{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:#fff;font-size:14.5px;font-weight:400;color:var(--ink)}
-.manage-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}
-.save-st{font-size:13.5px;color:var(--sch-ink);min-height:20px}
+.manage-box select,.manage-box textarea{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14.5px;font-weight:400;color:var(--ink)}
+.manage-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:4px}
+.save-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.save-st{font-size:13.5px;color:var(--sch-ink);min-height:20px;font-weight:500}
 
 /* Modal */
-dialog{border:0;border-radius:4px;padding:0;width:min(420px,92vw);box-shadow:0 28px 64px rgba(0,0,0,.35)}
+dialog{border:0;border-radius:6px;padding:0;width:min(420px,calc(100vw - 28px));box-shadow:0 28px 64px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
-.modal-in{padding:26px 26px 22px}
-.modal-in h3{font-size:24px;margin-bottom:8px}
-.modal-in p{font-size:14px;color:var(--dim);margin:0 0 18px}
-.modal-in label{display:block;font-size:13.5px;font-weight:500;margin-bottom:14px}
-.modal-in input{display:block;width:100%;margin-top:5px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:3px}
+.modal-in{padding:24px 22px 20px}
+.modal-in h3{font-size:22px;margin-bottom:6px}
+.modal-in p{font-size:13.8px;color:var(--dim);margin:0 0 16px}
+.modal-in label{display:block;font-size:13.5px;font-weight:500;margin-bottom:13px}
+.modal-in input{display:block;width:100%;margin-top:5px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:16px}
 .modal-err{min-height:20px;font-size:13.5px;color:var(--danger);margin-bottom:10px}
 .modal-foot{display:flex;justify-content:flex-end;gap:10px}
 
+/* Tablet & Mobile Responsive Workspace */
 @media(max-width:1020px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .workspace{grid-template-columns:minmax(0,1fr)}
-  .req-list{max-height:420px;min-height:200px}
+  .req-list{max-height:none;min-height:240px}
+
+  /* Master-Detail View Switching on Mobile/Tablet */
+  .workspace:not(.mobile-detail-open) #detail-panel{display:none}
+  .workspace.mobile-detail-open #list-panel{display:none}
+  .dash.mobile-detail-active .stats,
+  .dash.mobile-detail-active .toolbar{display:none}
+
+  .mobile-back-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 16px;background:#faf8f7;border-bottom:1px solid var(--line);
+  }
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:transparent;border:0;padding:6px 4px;margin-left:-4px;
+    font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  #detail-panel .panel-head{display:none}
 }
-@media(max-width:560px){
-  .stats,.meta-grid,.manage-row{grid-template-columns:minmax(0,1fr)}
-  .dash,.topbar-in{padding-inline:16px}
+
+@media(max-width:820px){
+  .toolbar-row{display:block}
+  .filter-toggle{display:inline-flex;padding-inline:12px;min-height:40px}
+  .filter-grid{
+    display:none;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line);
+  }
+  .filter-grid.open{display:grid}
+  .filter-grid select{width:100%}
+  .filter-grid .refresh-desktop{display:none}
+}
+
+@media(max-width:600px){
+  .topbar-in{height:56px;padding-inline:14px}
+  .top-brand strong{font-size:15.5px}
+  .trigger-label{display:none}
+  .menu-trigger{padding:4px 8px 4px 5px;gap:6px}
+
+  .dash{padding:14px 14px max(36px,env(safe-area-inset-bottom))}
+  .stat{padding:13px 14px}
+  .stat .k{font-size:10.5px;letter-spacing:.08em}
+  .stat .v{font-size:24px;margin-top:4px}
+  .stat .s{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .toolbar{padding:10px 11px;margin-bottom:14px}
+  .filter-grid{grid-template-columns:minmax(0,1fr)}
+
+  /* Prevent iOS Safari zoom on form focus */
+  .search-wrap input[type=search],
+  .filter-grid select,
+  .manage-box select,
+  .manage-box textarea{font-size:16px}
+
+  .panel-head{padding:12px 15px}
+  .req-item{padding:14px 15px}
+  .detail-body{padding:16px 15px 20px}
+  .detail-head h3{font-size:21px}
+  .meta-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 0}
+  .manage-row{grid-template-columns:minmax(0,1fr)}
+  .manage-actions{flex-direction:column;align-items:stretch}
+  .save-group{width:100%;flex-direction:column;align-items:stretch;gap:8px}
+  .save-group .btn,.manage-actions .btn.danger{width:100%;min-height:44px}
+  .save-st{text-align:center;min-height:18px}
+
+  .auth-card{padding:26px 20px}
+  .auth-card h1{font-size:24px}
+  .modal-foot{flex-direction:column-reverse}
+  .modal-foot .btn{width:100%;min-height:42px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .btn,.icon-btn,.menu-trigger,.chev,.dropdown-menu,.req-item{transition:none!important}
 }
 </style>
 </head>
@@ -173,7 +367,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
 <main id="auth-view" class="auth-wrap">
   <div class="auth-card">
     <div class="auth-brand">
-      <img src="logo/icon.svg" alt="JWC Chambers" width="42" height="42">
+      <img src="logo/icon.svg" alt="JWC Chambers" width="40" height="40">
       <div>
         <strong>JWC Chambers</strong>
         <span>Admin Portal</span>
@@ -194,7 +388,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
         <input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" required>
       </label>
       <div id="login-err" class="auth-err" role="alert"></div>
-      <button id="login-btn" class="btn copper" style="width:100%">Sign in to Admin Portal</button>
+      <button id="login-btn" class="btn copper" style="width:100%;min-height:44px">Sign in to Admin Portal</button>
     </form>
     <div class="auth-foot">
       <a href="/">← Back to website</a>
@@ -207,25 +401,66 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
 <div id="app-view" hidden>
   <header class="topbar">
     <div class="topbar-in">
-      <a class="top-brand" href="#top">
-        <img src="logo/icon.svg" alt="" width="34" height="34" aria-hidden="true">
+      <a class="top-brand" href="#top" id="brand-home">
+        <img src="logo/icon.svg" alt="" width="32" height="32" aria-hidden="true">
         <strong>JWC Chambers</strong>
         <span>Admin</span>
       </a>
-      <div class="top-actions">
-        <span class="admin-user" id="admin-email"></span>
-        <a class="btn ghost-dark" href="/api/admin/consultations.csv" id="export-btn">Export CSV</a>
-        <button class="btn ghost-dark" type="button" id="pw-open">Change Password</button>
-        <a class="btn ghost-dark" href="/" target="_blank" rel="noopener">View Site</a>
-        <button class="btn copper" type="button" id="logout-btn">Sign Out</button>
+
+      <div class="top-right">
+        <button class="icon-btn" type="button" id="top-refresh" title="Refresh requests" aria-label="Refresh consultation requests">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+
+        <div class="menu-wrap" id="menu-wrap">
+          <button class="menu-trigger" type="button" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu">
+            <span class="avatar-pill" id="admin-avatar">A</span>
+            <span class="trigger-label" id="admin-email">Admin</span>
+            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div class="dropdown-menu" id="account-menu" role="menu" aria-labelledby="menu-btn">
+            <div class="menu-head">
+              <div class="menu-head-k">Signed in as</div>
+              <div class="menu-head-v" id="menu-email">admin@jwcchambers.com</div>
+              <div class="db-pill">
+                <span class="db-dot" id="db-dot"></span>
+                <span id="db-label">Database connected</span>
+              </div>
+            </div>
+
+            <a class="menu-item" role="menuitem" href="/api/admin/consultations.csv" id="export-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV</span>
+            </a>
+
+            <button class="menu-item" role="menuitem" type="button" id="pw-open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Change Password</span>
+            </button>
+
+            <a class="menu-item" role="menuitem" href="/" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span>View Public Website</span>
+            </a>
+
+            <div class="menu-sep" role="separator"></div>
+
+            <button class="menu-item danger" role="menuitem" type="button" id="logout-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="dash">
-    <div id="storage-warn" class="banner-warn" style="background:#fdf3ec;border-color:#e5bfa8;color:#7a3b16;margin-bottom:20px" hidden>
+  <main class="dash" id="dash-main">
+    <div id="storage-warn" class="banner-warn" style="background:#fdf3ec;border-color:#e5bfa8;color:#7a3b16;margin-bottom:16px" hidden>
       <strong>Temporary Vercel storage active:</strong> Add your PostgreSQL <code>DATABASE_URL</code> (Supabase) in Vercel Project Settings &rarr; Environment Variables so consultation requests and admin settings persist permanently.
     </div>
+
     <section class="stats" aria-label="Consultation summary">
       <div class="stat">
         <div class="k">Total Requests</div>
@@ -238,46 +473,62 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
         <div class="s">Awaiting initial review</div>
       </div>
       <div class="stat">
-        <div class="k">In Review &amp; Scheduled</div>
+        <div class="k">Active Matters</div>
         <div class="v" id="st-active">0</div>
-        <div class="s">Active consultations</div>
+        <div class="s">In review &amp; scheduled</div>
       </div>
       <div class="stat">
-        <div class="k">Branch Breakdown</div>
+        <div class="k">US / EU Branches</div>
         <div class="v" id="st-branches">0 / 0</div>
-        <div class="s" id="st-branches-sub">Phoenix (US) · Berlin (DE)</div>
+        <div class="s" id="st-branches-sub">Phoenix · Berlin</div>
       </div>
     </section>
 
     <section class="toolbar" aria-label="Filter consultation requests">
-      <input id="q" type="search" placeholder="Search by name, email, reference ID, or matter summary...">
-      <select id="f-status" aria-label="Filter by status">
-        <option value="">All statuses</option>
-        <option value="new">New</option>
-        <option value="in_review">In Review</option>
-        <option value="scheduled">Scheduled</option>
-        <option value="closed">Closed</option>
-      </select>
-      <select id="f-office" aria-label="Filter by office">
-        <option value="">All offices</option>
-        <option value="Phoenix">Phoenix, Arizona (USA)</option>
-        <option value="Berlin">Berlin (Germany)</option>
-        <option value="Cross-border">Either / Cross-border</option>
-      </select>
-      <select id="f-area" aria-label="Filter by practice area">
-        <option value="">All practice areas</option>
-        <option value="Business">Business</option>
-        <option value="Disputes">Disputes</option>
-        <option value="Family">Family</option>
-        <option value="Immigration">Immigration</option>
-        <option value="Property">Property</option>
-        <option value="Estates">Estates</option>
-      </select>
-      <button class="btn ghost" type="button" id="refresh-btn">Refresh</button>
+      <div class="toolbar-row">
+        <div class="toolbar-top">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="q" type="search" placeholder="Search name, email, ID, or matter...">
+          </div>
+          <button class="btn ghost filter-toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-grid">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            <span>Filters</span>
+            <span class="filter-badge" id="filter-count" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="filter-grid" id="filter-grid">
+          <select id="f-status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="in_review">In Review</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select id="f-office" aria-label="Filter by office">
+            <option value="">All offices</option>
+            <option value="Phoenix">Phoenix, Arizona (USA)</option>
+            <option value="Berlin">Berlin (Germany)</option>
+            <option value="Cross-border">Either / Cross-border</option>
+          </select>
+          <select id="f-area" aria-label="Filter by practice area">
+            <option value="">All practice areas</option>
+            <option value="Business">Business</option>
+            <option value="Disputes">Disputes</option>
+            <option value="Family">Family</option>
+            <option value="Immigration">Immigration</option>
+            <option value="Property">Property</option>
+            <option value="Estates">Estates</option>
+          </select>
+          <button class="btn ghost clear-btn" type="button" id="clear-filters" hidden>Reset</button>
+          <button class="btn ghost refresh-desktop" type="button" id="refresh-btn">Refresh</button>
+        </div>
+      </div>
     </section>
 
-    <section class="workspace">
-      <div class="panel">
+    <section class="workspace" id="workspace">
+      <div class="panel" id="list-panel">
         <div class="panel-head">
           <h2>Consultation Requests</h2>
           <span class="count-pill" id="list-count">0 shown</span>
@@ -286,9 +537,16 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
       </div>
 
       <div class="panel" id="detail-panel">
+        <div class="mobile-back-bar">
+          <button class="back-btn" type="button" id="mobile-back">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>All Requests</span>
+          </button>
+          <span class="req-ref" id="mobile-detail-ref">—</span>
+        </div>
         <div class="panel-head">
           <h2>Request Details</h2>
-          <span class="count-pill" id="detail-ref">—</span>
+          <span class="count-pill req-ref" id="detail-ref">—</span>
         </div>
         <div id="detail-body">
           <div class="detail-empty">Select a consultation request on the left to review full details, update its status, or add attorney notes.</div>
@@ -318,10 +576,15 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   const $=i=>document.getElementById(i);
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
   const STATUS_LABELS={new:'New',in_review:'In Review',scheduled:'Scheduled',closed:'Closed'};
+  const STORAGE_LABELS={postgres:'Supabase PostgreSQL',kv:'Cloud KV Connected',file:'Local File Storage',ephemeral:'Temporary Storage'};
   let items=[];
   let selectedId=null;
+  let mobileDetailOpen=false;
+  let savedListScrollY=0;
 
   if(location.protocol==='file:'){$('offline-banner').hidden=false}
+
+  const isCompactViewport=()=>window.matchMedia('(max-width:1020px)').matches;
 
   const fmtDate=iso=>{
     try{
@@ -344,7 +607,53 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     return data;
   }
 
+  // Dropdown menu state & keyboard accessibility
+  const menuBtn=$('menu-btn');
+  const accountMenu=$('account-menu');
+  function setMenuOpen(open){
+    menuBtn.setAttribute('aria-expanded',String(open));
+    accountMenu.classList.toggle('open',open);
+  }
+  menuBtn.onclick=e=>{
+    e.stopPropagation();
+    setMenuOpen(menuBtn.getAttribute('aria-expanded')!=='true');
+  };
+  accountMenu.onclick=e=>{
+    if(e.target.closest('.menu-item'))setMenuOpen(false);
+  };
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#menu-wrap'))setMenuOpen(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menuBtn.getAttribute('aria-expanded')==='true'){
+      setMenuOpen(false);
+      menuBtn.focus();
+    }
+  });
+
+  // Mobile master-detail view state
+  function setMobileDetail(open){
+    mobileDetailOpen=Boolean(open);
+    $('workspace').classList.toggle('mobile-detail-open',mobileDetailOpen);
+    $('dash-main').classList.toggle('mobile-detail-active',mobileDetailOpen);
+  }
+
+  $('mobile-back').onclick=()=>{
+    setMobileDetail(false);
+    window.scrollTo({top:savedListScrollY,behavior:'instant'});
+  };
+
+  $('brand-home').onclick=e=>{
+    if(isCompactViewport()&&mobileDetailOpen){
+      e.preventDefault();
+      setMobileDetail(false);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  };
+
   function showAuth(){
+    setMenuOpen(false);
+    setMobileDetail(false);
     $('app-view').hidden=true;
     $('auth-view').hidden=false;
     $('le').focus();
@@ -353,7 +662,12 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   function showApp(email, storage){
     $('auth-view').hidden=true;
     $('app-view').hidden=false;
-    $('admin-email').textContent=email||'';
+    const cleanEmail=email||'admin@jwcchambers.com';
+    $('admin-email').textContent=cleanEmail;
+    $('menu-email').textContent=cleanEmail;
+    $('admin-avatar').textContent=(cleanEmail[0]||'A').toUpperCase();
+    $('db-label').textContent=STORAGE_LABELS[storage]||'Connected';
+    $('db-dot').classList.toggle('warn',storage==='ephemeral');
     $('storage-warn').hidden=storage!=='ephemeral';
   }
 
@@ -369,11 +683,20 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     $('st-branches').textContent=`${nUS} / ${nDE}`;
   }
 
+  function syncFilterBadge(){
+    const active=[$('f-status').value,$('f-office').value,$('f-area').value].filter(Boolean).length;
+    const hasAny=active>0||Boolean($('q').value.trim());
+    $('filter-count').hidden=active===0;
+    $('filter-count').textContent=active;
+    $('clear-filters').hidden=!hasAny;
+  }
+
   function filteredItems(){
     const q=$('q').value.trim().toLowerCase();
     const st=$('f-status').value;
     const off=$('f-office').value.toLowerCase();
     const area=$('f-area').value;
+    syncFilterBadge();
     return items.filter(c=>{
       if(st&&c.status!==st)return false;
       if(off&&!(c.office||'').toLowerCase().includes(off))return false;
@@ -413,12 +736,16 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     const c=items.find(x=>x.id===selectedId);
     if(!c){
       $('detail-ref').textContent='—';
+      $('mobile-detail-ref').textContent='—';
       $('detail-body').innerHTML='<div class="detail-empty">Select a consultation request on the left to review full details, update its status, or add attorney notes.</div>';
+      if(mobileDetailOpen)setMobileDetail(false);
       return;
     }
     $('detail-ref').textContent=c.id;
+    $('mobile-detail-ref').textContent=c.id;
     const mailSubject=encodeURIComponent(`Re: Consultation Request (${c.id}) — JWC Chambers`);
     const mailBody=encodeURIComponent(`Dear ${c.name},\n\nThank you for contacting JWC Chambers regarding your ${c.area} inquiry (${c.id}).\n\n`);
+    const cleanTel=c.phone?c.phone.replace(/[^\d+]/g,''):'';
     $('detail-body').innerHTML=`
       <div class="detail-body">
         <div class="detail-head">
@@ -429,6 +756,11 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
           <span class="badge ${esc(c.status)}">${esc(STATUS_LABELS[c.status]||c.status)}</span>
         </div>
 
+        <div class="quick-contact">
+          <a class="btn copper" href="mailto:${esc(c.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
+          ${cleanTel?`<a class="btn ghost" href="tel:${esc(cleanTel)}">Call Client</a>`:''}
+        </div>
+
         <div class="meta-grid">
           <div class="meta-box">
             <div class="mk">Email</div>
@@ -436,7 +768,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
           </div>
           <div class="meta-box">
             <div class="mk">Phone</div>
-            <div class="mv">${c.phone?`<a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>`:'Not provided'}</div>
+            <div class="mv">${cleanTel?`<a href="tel:${esc(cleanTel)}">${esc(c.phone)}</a>`:'Not provided'}</div>
           </div>
           <div class="meta-box">
             <div class="mk">Preferred Office</div>
@@ -462,19 +794,16 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
         </div>
 
         <div class="manage-box">
-          <div class="manage-row">
-            <label>Status
-              <select id="d-status">
-                ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${c.status===k?'selected':''}>${v}</option>`).join('')}
-              </select>
-            </label>
-            <a class="btn copper" href="mailto:${esc(c.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
-          </div>
+          <label>Consultation Status
+            <select id="d-status">
+              ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${c.status===k?'selected':''}>${v}</option>`).join('')}
+            </select>
+          </label>
           <label>Internal Attorney Notes
             <textarea id="d-notes" rows="4" placeholder="Add conflict check results, call notes, or next steps...">${esc(c.notes||'')}</textarea>
           </label>
           <div class="manage-actions">
-            <div style="display:flex;align-items:center;gap:12px">
+            <div class="save-group">
               <button class="btn" type="button" id="d-save">Save Changes</button>
               <span class="save-st" id="d-st" role="status"></span>
             </div>
@@ -507,7 +836,8 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
       try{
         await api(`/api/admin/consultations/${encodeURIComponent(c.id)}`,{method:'DELETE'});
         items=items.filter(x=>x.id!==c.id);
-        selectedId=items[0]?.id||null;
+        selectedId=isCompactViewport()?null:(items[0]?.id||null);
+        if(isCompactViewport())setMobileDetail(false);
         renderStats(); renderList(); renderDetail();
       }catch(err){
         alert(err.message);
@@ -520,7 +850,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
       const data=await api('/api/admin/consultations');
       items=data.consultations||[];
       if(selectedId&&!items.some(x=>x.id===selectedId))selectedId=null;
-      if(!selectedId&&items.length)selectedId=items[0].id;
+      if(!selectedId&&items.length&&!isCompactViewport())selectedId=items[0].id;
       renderStats(); renderList(); renderDetail();
     }catch(err){
       if(err.status===401)showAuth();
@@ -532,6 +862,25 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     if(!btn)return;
     selectedId=btn.dataset.id;
     renderList(); renderDetail();
+    if(isCompactViewport()){
+      savedListScrollY=window.scrollY;
+      setMobileDetail(true);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  };
+
+  $('filter-toggle').onclick=()=>{
+    const open=!$('filter-grid').classList.contains('open');
+    $('filter-grid').classList.toggle('open',open);
+    $('filter-toggle').setAttribute('aria-expanded',String(open));
+  };
+
+  $('clear-filters').onclick=()=>{
+    $('q').value='';
+    $('f-status').value='';
+    $('f-office').value='';
+    $('f-area').value='';
+    renderList();
   };
 
   for(const id of ['q','f-status','f-office','f-area']){
@@ -539,6 +888,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     $(id).addEventListener('change',renderList);
   }
   $('refresh-btn').onclick=loadConsultations;
+  $('top-refresh').onclick=loadConsultations;
 
   $('login-form').onsubmit=async e=>{
     e.preventDefault();
@@ -562,6 +912,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   };
 
   $('logout-btn').onclick=async()=>{
+    setMenuOpen(false);
     try{await api('/api/admin/logout',{method:'POST'})}catch{}
     items=[]; selectedId=null;
     showAuth();
@@ -569,8 +920,16 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
 
   // Change password modal
   const dlg=$('pw-dialog');
-  $('pw-open').onclick=()=>{$('pw-err').textContent='';$('pw-form').reset();dlg.showModal()};
+  $('pw-open').onclick=()=>{
+    setMenuOpen(false);
+    $('pw-err').textContent='';
+    $('pw-form').reset();
+    dlg.showModal();
+  };
   $('pw-cancel').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{
+    if(e.target===dlg)dlg.close();
+  });
   $('pw-form').onsubmit=async e=>{
     e.preventDefault();
     $('pw-err').textContent='';
@@ -585,6 +944,17 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
       $('pw-err').textContent=err.message;
     }
   };
+
+  // Keep desktop/mobile layout synced when resizing across breakpoint
+  window.matchMedia('(max-width:1020px)').addEventListener('change',e=>{
+    if(!e.matches){
+      setMobileDetail(false);
+      if(!selectedId&&items.length){
+        selectedId=items[0].id;
+        renderList(); renderDetail();
+      }
+    }
+  });
 
   // Boot: check if already signed in
   (async()=>{
