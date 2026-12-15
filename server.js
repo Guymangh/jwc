@@ -16,14 +16,21 @@ const exportHandler = require('./api/admin/export');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = __dirname;
-const STATIC_ROOTS = [
+const STATIC_FILES = [
   path.join(__dirname, 'index.html'),
   path.join(__dirname, 'admin.html'),
   path.join(__dirname, 'settings.js'),
-  path.join(__dirname, 'images'),
-  path.join(__dirname, 'assets'),
-  path.join(__dirname, 'logo')
+  path.join(__dirname, 'favicon.ico'),
+  path.join(__dirname, 'favicon.png'),
+  path.join(__dirname, 'favicon.svg'),
+  path.join(__dirname, 'apple-touch-icon.png')
 ];
+try {
+  for (const f of STATIC_FILES) fs.statSync(f);
+  fs.readdirSync(path.join(__dirname, 'images'));
+  fs.readdirSync(path.join(__dirname, 'assets'));
+  fs.readdirSync(path.join(__dirname, 'logo'));
+} catch {}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
